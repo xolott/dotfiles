@@ -4,8 +4,9 @@ export STARSHIP_CONFIG=~/.config/starship/starship.toml
 eval "$(starship init zsh)"
 
 ## NVM (Node Version Manager)
+# Loaded by .zshenv to allow nvm use in scripts.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # NVM Aliases
@@ -77,3 +78,9 @@ alias dcb="docker compose build"
 alias dcl="docker compose logs"
 alias dcp="docker compose ps"
 
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/jose/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/jose/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/jose/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/jose/google-cloud-sdk/completion.zsh.inc'; fi
