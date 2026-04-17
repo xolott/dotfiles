@@ -4,9 +4,8 @@ export STARSHIP_CONFIG=~/.config/starship/starship.toml
 eval "$(starship init zsh)"
 
 ## NVM (Node Version Manager)
-# Loaded by .zshenv to allow nvm use in scripts.
 export NVM_DIR="$HOME/.nvm"
-# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # NVM Aliases
@@ -84,3 +83,6 @@ if [ -f '/Users/jose/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/jose/googl
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/jose/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/jose/google-cloud-sdk/completion.zsh.inc'; fi
+
+# This allows tools like Claude Code to work in the terminal
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
